@@ -25,9 +25,7 @@ $(call inherit-product, device/motorola/sm7325-common/common.mk)
 
 # Overlay
 PRODUCT_PACKAGES += \
-    ApertureResDevice \
     FrameworksResDevice \
-    LineageSystemUIDevice \
     SettingsResDevice \
     SystemUIResDevice \
     WifiResDevice
@@ -48,11 +46,6 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,surfaceflinger,udfps_lib,//$(LOCAL_PATH):libudfps_extension.tundra)
 
-# GMS
-ifeq ($(WITH_GMS),true)
-GMS_MAKEFILE=gms_minimal.mk
-endif
-
 # Init
 PRODUCT_PACKAGES += \
     init.mmi.overlay.rc
@@ -61,9 +54,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/keylayout/goodix_ts.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/goodix_ts.kl
 
-# LiveDisplay
-$(call soong_config_set_bool,livedisplay_sysfs,enable_af,true)
-
+# Display
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display_id_4630947043778501762.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630947043778501762.xml
 
@@ -90,10 +81,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal-engine-tundra-game-perf.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra.conf
 
 # Touch HAL
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.motorola
-
-$(call soong_config_set, MOTOROLA_TOUCH, HIGH_TOUCH_POLLING_PATH, /sys/class/touchscreen/primary/interpolation)
+# TODO(penguin): the LineageOS touch HAL (high touch polling rate) needs
+# vendor.lineage.touch AIDL, which PenguinOS doesn't have. Port it later.
 
 # VINTF
 ODM_MANIFEST_SKUS += e n
