@@ -20,6 +20,9 @@ PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 
 PRODUCT_SHIPPING_API_LEVEL := 31
 
+# QTI display feature_enabler_client needs a QSEE app Motorola firmware lacks: it only crash-loops.
+TARGET_DISABLES_FEATURE_ENABLER := true
+
 # Inherit from motorola sm7325-common
 $(call inherit-product, device/motorola/sm7325-common/common.mk)
 
