@@ -27,6 +27,10 @@ BOARD_KERNEL_CMDLINE += androidboot.hab.product=tundra
 # a denial breaks boot. Revert once the device boots (as curtana 96a2dd4 / af96906).
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 KERNEL_DEFCONFIG := vendor/tundra-qgki_defconfig
+# Same toolchain as LineageOS, whose kernel boots here: clang r596125, full LLVM (no GNU binutils).
+# AOSPA's default (r584948, LLVM + GNU cross compile) built a kernel that hangs on the boot logo.
+KERNEL_CLANG_VERSION := r596125
+KERNEL_FULL_LLVM := true
 
 # Kernel Modules
 # AOSPA kernelscripts stage modules in $(KERNEL_MODULES_OUT) and install nothing by
