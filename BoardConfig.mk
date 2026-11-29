@@ -26,6 +26,8 @@ BOARD_KERNEL_CMDLINE += androidboot.hab.product=tundra
 # TEMPORARY (first-boot debugging): SELinux permissive so ADB and logs come up even if
 # a denial breaks boot. Revert once the device boots (as curtana 96a2dd4 / af96906).
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+# TEMPORARY (first boot): a fatal init error reboots to recovery, RAM intact, so pstore holds the log.
+BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 KERNEL_DEFCONFIG := vendor/tundra-qgki_defconfig
 # Same toolchain as LineageOS, whose kernel boots here: clang r596125, full LLVM (no GNU binutils).
 # AOSPA's default (r584948, LLVM + GNU cross compile) built a kernel that hangs on the boot logo.
