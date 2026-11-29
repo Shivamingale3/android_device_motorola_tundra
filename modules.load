@@ -99,3 +99,8 @@ goodix_brl_mmi.ko
 mmi_sys_temp.ko
 mmi_info.ko
 mmi_annotate.ko
+lzo_compress.ko
+lzo_decompress.ko
+lzo.ko
+lzo-rle.ko
+zram.ko

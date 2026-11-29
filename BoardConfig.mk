@@ -26,10 +26,23 @@ BOARD_KERNEL_CMDLINE += androidboot.hab.product=tundra
 KERNEL_DEFCONFIG := vendor/tundra-qgki_defconfig
 
 # Kernel Modules
+# AOSPA kernelscripts stage modules in $(KERNEL_MODULES_OUT) and install nothing by
+# themselves (default staging is system/lib/modules, which nobody loads). Stage them
+# outside system like AOSPA lahaina and list them explicitly (Lineage's
+# BOOT_KERNEL_MODULES is not used by AOSPA).
+KERNEL_MODULES_INSTALL := dlkm
+KERNEL_MODULES_OUT := $(OUT_DIR)/target/product/tundra/$(KERNEL_MODULES_INSTALL)/lib/modules
+
+# vendor: every module the kernel builds (modules.vendor); rc files insmod some directly
+BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(KERNEL_MODULES_OUT)/,$(strip $(shell cat $(DEVICE_PATH)/modules.vendor)))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
+
+# vendor_boot ramdisk: first stage loads only msm_drm (as stock);
+# recovery (recovery-as-boot) loads modules.load.recovery from the same ramdisk
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(KERNEL_MODULES_OUT)/,$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := msm_drm.ko
 
 # Partitions
 BOARD_MOT_DP_GROUP_SIZE := 8921284608 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
