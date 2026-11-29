@@ -23,6 +23,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/device_framework_ma
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.hab.product=tundra
+# TEMPORARY (first-boot debugging): SELinux permissive so ADB and logs come up even if
+# a denial breaks boot. Revert once the device boots (as curtana 96a2dd4 / af96906).
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 KERNEL_DEFCONFIG := vendor/tundra-qgki_defconfig
 
 # Kernel Modules
