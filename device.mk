@@ -76,9 +76,16 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
-# Thermal
+# Thermal: stock U1SJS34.2-92-10-9 thermal-engine configs, unmodified.
+# Default = stock default (not the game-perf profile); all mode profiles shipped so
+# every vendor.thermal.mode resolves to a stock file.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/thermal-engine-tundra-game-perf.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra.conf
+    $(LOCAL_PATH)/configs/thermal-engine-tundra.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra.conf \
+    $(LOCAL_PATH)/configs/thermal-engine-tundra-CHINA.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra-CHINA.conf \
+    $(LOCAL_PATH)/configs/thermal-engine-tundra-game-normal.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra-game-normal.conf \
+    $(LOCAL_PATH)/configs/thermal-engine-tundra-game-perf.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra-game-perf.conf \
+    $(LOCAL_PATH)/configs/thermal-engine-tundra-highload.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra-highload.conf \
+    $(LOCAL_PATH)/configs/thermal-engine-tundra-perf.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-tundra-perf.conf
 
 # Touch HAL
 # TODO(penguin): the LineageOS touch HAL (high touch polling rate) needs
