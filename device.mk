@@ -112,5 +112,8 @@ ODM_MANIFEST_N_FILES := \
 # Moto Camera (MotCamera4 from stock, vendor/motorola/MotCamera-tundra)
 $(call inherit-product, vendor/motorola/MotCamera-tundra/motcamera.mk)
 
+# Debloat (apps picked in the Tundra Debloat Picker)
+$(call inherit-product, $(LOCAL_PATH)/debloat.mk)
+
 # Inherit from vendor blobs
 $(call inherit-product, vendor/motorola/tundra/tundra-vendor.mk)
