@@ -109,5 +109,8 @@ ODM_MANIFEST_E_FILES := \
 ODM_MANIFEST_N_FILES := \
     device/motorola/sm7325-common/vintf/manifest_ss.xml
 
+# Moto Camera (MotCamera4 from stock, vendor/motorola/MotCamera-tundra)
+$(call inherit-product, vendor/motorola/MotCamera-tundra/motcamera.mk)
+
 # Inherit from vendor blobs
 $(call inherit-product, vendor/motorola/tundra/tundra-vendor.mk)
