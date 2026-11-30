@@ -8,12 +8,13 @@ LOCAL_PATH := $(call my-dir)
 ifeq ($(TARGET_DEVICE),tundra)
 
 # Debloat (Tundra Debloat Picker, 2026-11-30): overriding a package keeps it out of the image.
-# Aperture + ApertureLensLauncher follow once Moto Camera is confirmed.
 include $(CLEAR_VARS)
 LOCAL_MODULE := RemovePackagesTundra
 LOCAL_MODULE_CLASS := APPS
 LOCAL_MODULE_TAGS := optional
 LOCAL_OVERRIDES_PACKAGES := \
+    Aperture \
+    ApertureLensLauncher \
     DevicePolicyPrebuilt-v10572820 \
     GoogleFeedback \
     PartnerSetupPrebuilt \
