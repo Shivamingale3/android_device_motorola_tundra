@@ -80,6 +80,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     hardware.sku.XT2243-2.prop
 
+# Test builds: on-device battery / heat / crash logger with report export (drop for releases)
+PRODUCT_PACKAGES += \
+    PenguinTester
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
