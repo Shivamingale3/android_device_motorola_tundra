@@ -23,7 +23,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/device_framework_ma
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.hab.product=tundra
-# TEMPORARY (first boot): a fatal init error reboots to recovery, RAM intact, so pstore holds the log.
 KERNEL_DEFCONFIG := vendor/tundra-qgki_defconfig
 # Same toolchain as LineageOS, whose kernel boots here: clang r596125, full LLVM (no GNU binutils).
 # AOSPA's default (r584948, LLVM + GNU cross compile) built a kernel that hangs on the boot logo.
