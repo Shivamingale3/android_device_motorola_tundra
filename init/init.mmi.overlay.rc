@@ -75,3 +75,10 @@ service capsense_reset /system/vendor/bin/capsense_reset
 
 on property:sys.boot_completed=1
     start capsense_reset
+
+# High touch polling rate (Settings > System > Gestures > Touchscreen, MotoActions)
+on property:persist.sys.touch.high_polling=1
+    write /sys/class/touchscreen/primary/interpolation 1
+
+on property:persist.sys.touch.high_polling=0
+    write /sys/class/touchscreen/primary/interpolation 0
