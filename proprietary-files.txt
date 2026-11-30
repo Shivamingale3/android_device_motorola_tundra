@@ -361,3 +361,6 @@ vendor/etc/sensors/sns_reg_config
 # Touchscreen firmware
 vendor/firmware/goodix-csot-gt9916S-2206120a-62adb7ba-tundra.bin
 vendor/firmware/goodix-tianma-gt9916S-2206120a-62ad7261-tundra.bin
+
+# Capsense (SAR) recalibration helper, started by init.mmi.overlay.rc - from stock U1SJS34.2-92-10-9
+vendor/bin/capsense_reset
