@@ -82,3 +82,14 @@ on property:persist.sys.touch.high_polling=1
 
 on property:persist.sys.touch.high_polling=0
     write /sys/class/touchscreen/primary/interpolation 0
+
+# Limit charging to 80% (Settings > System > Gestures > Battery, MotoActions).
+# Motorola adaptive charge driver: suspends charging at upper_limit, resumes at lower_limit.
+# Order matters (driver validation): on = upper then lower, off = lower then upper.
+on property:persist.sys.charge_limit=1
+    write /sys/module/qpnp_adaptive_charge/parameters/upper_limit 80
+    write /sys/module/qpnp_adaptive_charge/parameters/lower_limit 75
+
+on property:persist.sys.charge_limit=0
+    write /sys/module/qpnp_adaptive_charge/parameters/lower_limit -1
+    write /sys/module/qpnp_adaptive_charge/parameters/upper_limit -1
